@@ -18,7 +18,7 @@
     # -- MINOR version when you add functionality in a backwards-compatible manner, and
     # -- PATCH version when you make backwards-compatible bug fixes.
 
-    ModuleVersion = '0.0.2'
+    ModuleVersion = '1.0.0'
 
     # ID used to uniquely identify this module
     GUID = 'c2d6db6b-874b-49ec-b9d9-ec5db3f141a9'
@@ -133,7 +133,7 @@
             ReleaseNotes = 'https://github.com/Celerium/Celerium.AutoTask/blob/master/README.md'
 
             # Identifies the module as a prerelease version in online galleries.
-            PreRelease = 'BETA'
+            #PreRelease = 'BETA'
 
             # Indicate whether the module requires explicit user acceptance for install, update, or save.
             RequireLicenseAcceptance = $false
