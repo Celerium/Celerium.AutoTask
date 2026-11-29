@@ -94,7 +94,7 @@
         PSData = @{
 
             # Tags applied to this module. These help with module discovery in online galleries.
-            Tags = @('AutoTask', 'Autotask', 'PSA', 'Datto', 'Kaseya', 'API', 'PowerShell', 'Windows', 'MacOS', 'Linux', 'PSEdition_Desktop', 'PSEdition_Core', 'Celerium')
+            Tags = @('Autotask', 'CRM', 'PSA', 'Datto', 'Kaseya', 'API', 'PowerShell', 'Windows', 'MacOS', 'Linux', 'PSEdition_Desktop', 'PSEdition_Core', 'Celerium')
 
             # A URL to the license for this module.
             LicenseUri = 'https://github.com/Celerium/Celerium.AutoTask/blob/main/LICENSE'
