@@ -10,8 +10,8 @@ The generic functions handle every endpoint of the AutoTask OpenAPI spec and the
 
 | **Method** | **Implemented** | **Total** |
 |------------|-----------------|-----------|
-| GET        | 1986        | 1986    |
-| POST       | 627         | 627     |
+| GET        | 1992        | 1992    |
+| POST       | 629         | 629     |
 | PUT        | 140         | 140     |
 | PATCH      | 139         | 139     |
 | DELETE     | 117         | 117     |

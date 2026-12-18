@@ -2,6 +2,9 @@
 build/*_Results.xml
 TestResults.xml
 
+# Local module builds
+build/Celerium.AutoTask/
+
 # Local secrets & configuration
 .env
 *.secret
