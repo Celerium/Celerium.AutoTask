@@ -1,5 +1,6 @@
 # Pester test results
 build/*_Results.xml
+build/**/*_Results.xml
 TestResults.xml
 
 # Local module builds
