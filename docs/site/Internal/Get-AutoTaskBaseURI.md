@@ -21,7 +21,7 @@ Shows the AutoTask base URI
 ### Index (Default)
 
 ```
-Get-AutoTaskBaseURI [-AndApiUri]
+Get-AutoTaskBaseURI [-AndApiUri] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Removes the API username, secret, & integration code from the global variables
 ### Destroy (Default)
 
 ```
-Remove-AutoTaskAPIKey [-WhatIf] [-Confirm]
+Remove-AutoTaskAPIKey [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

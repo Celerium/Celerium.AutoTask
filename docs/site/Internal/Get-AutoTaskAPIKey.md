@@ -21,7 +21,7 @@ Gets the AutoTask API username, secret, & integration code
 ### Index (Default)
 
 ```
-Get-AutoTaskAPIKey [-AsPlainText]
+Get-AutoTaskAPIKey [-AsPlainText] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -22,7 +22,7 @@ Updates a resource
 
 ```
 Set-AutoTaskResource [-Resource] <string> -Data <Object> [-ParentId <long>] [-ID <long>]
- [-Operation <string>] [-WhatIf] [-Confirm]
+ [-Operation <string>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

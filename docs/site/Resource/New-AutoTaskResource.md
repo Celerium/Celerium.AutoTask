@@ -22,7 +22,7 @@ Creates a new resource
 
 ```
 New-AutoTaskResource [-Resource] <string> -Data <Object> [-ParentId <long>] [-Operation <string>]
- [-WhatIf] [-Confirm]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

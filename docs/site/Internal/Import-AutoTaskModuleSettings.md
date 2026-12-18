@@ -22,6 +22,7 @@ Imports the AutoTask BaseURI, API, & JSON configuration information to the curre
 
 ```
 Import-AutoTaskModuleSettings [[-AutoTaskConfigPath] <string>] [[-AutoTaskConfigFile] <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

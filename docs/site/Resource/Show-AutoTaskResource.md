@@ -22,12 +22,14 @@ Shows the available resources & operations of the AutoTask API
 
 ```
 Show-AutoTaskResource [[-Name] <string>] [-Method <string>] [-JsonSpec <string>]
+ [<CommonParameters>]
 ```
 
 ### UniqueOnly
 
 ```
 Show-AutoTaskResource [[-Name] <string>] [-Method <string>] [-UniqueOnly] [-JsonSpec <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

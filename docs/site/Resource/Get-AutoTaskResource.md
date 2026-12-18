@@ -22,26 +22,28 @@ Gets a resource
 
 ```
 Get-AutoTaskResource [-Resource] <string> [-Operation <string>] [-AllResults] [-Raw]
+ [<CommonParameters>]
 ```
 
 ### ID
 
 ```
 Get-AutoTaskResource [-Resource] <string> -ID <long> [-ChildID <long>] [-Operation <string>] [-Raw]
+ [<CommonParameters>]
 ```
 
 ### SimpleSearch
 
 ```
 Get-AutoTaskResource [-Resource] <string> -SimpleSearch <string> [-Operation <string>] [-AllResults]
- [-Raw]
+ [-Raw] [<CommonParameters>]
 ```
 
 ### AdvancedSearch
 
 ```
 Get-AutoTaskResource [-Resource] <string> -AdvancedSearch <string> [-Method <string>]
- [-Operation <string>] [-AllResults] [-Raw]
+ [-Operation <string>] [-AllResults] [-Raw] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -21,7 +21,7 @@ Gets the operations of an AutoTask resource
 ### __AllParameterSets
 
 ```
-Get-AutoTaskResourceOperation [[-Resource] <string>] [[-CommandName] <string>]
+Get-AutoTaskResourceOperation [[-Resource] <string>] [[-CommandName] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

@@ -22,13 +22,14 @@ Sets the API username, secret, & integration code used to authenticate all API c
 
 ```
 Add-AutoTaskAPIKey -ApiUsername <string> -ApiIntegrationCode <string> [-ApiSecretKey <string>]
+ [<CommonParameters>]
 ```
 
 ### AsSecureString
 
 ```
 Add-AutoTaskAPIKey -ApiUsername <string> -ApiKeySecureString <securestring>
- -ApiIntegrationCode <string>
+ -ApiIntegrationCode <string> [<CommonParameters>]
 ```
 
 ## ALIASES
