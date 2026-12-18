@@ -21,7 +21,7 @@ Test the AutoTask API username, secret, & integration code
 ### Test (Default)
 
 ```
-Test-AutoTaskAPIKey [[-BaseURI] <string>]
+Test-AutoTaskAPIKey [[-BaseURI] <string>] [<CommonParameters>]
 ```
 
 ## ALIASES

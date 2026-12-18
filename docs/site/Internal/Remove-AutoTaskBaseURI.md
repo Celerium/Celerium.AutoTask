@@ -21,7 +21,7 @@ Removes the AutoTask base URI global variable
 ### Destroy (Default)
 
 ```
-Remove-AutoTaskBaseURI [-WhatIf] [-Confirm]
+Remove-AutoTaskBaseURI [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES

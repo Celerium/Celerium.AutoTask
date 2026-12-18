@@ -21,7 +21,7 @@ Gets the resource map of the AutoTask API
 ### __AllParameterSets
 
 ```
-Get-AutoTaskResourceMap
+Get-AutoTaskResourceMap [<CommonParameters>]
 ```
 
 ## ALIASES

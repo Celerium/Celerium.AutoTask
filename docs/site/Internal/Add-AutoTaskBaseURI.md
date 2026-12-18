@@ -21,19 +21,19 @@ Sets the base URI for the AutoTask API connection
 ### AutoDetect (Default)
 
 ```
-Add-AutoTaskBaseURI [-AutoDetect] [-Version <string>]
+Add-AutoTaskBaseURI [-AutoDetect] [-Version <string>] [<CommonParameters>]
 ```
 
 ### CustomUri
 
 ```
-Add-AutoTaskBaseURI [-BaseURI] <string> [-Version <string>]
+Add-AutoTaskBaseURI [-BaseURI] <string> [-Version <string>] [<CommonParameters>]
 ```
 
 ### DataCenter
 
 ```
-Add-AutoTaskBaseURI -DataCenter <string> [-Version <string>]
+Add-AutoTaskBaseURI -DataCenter <string> [-Version <string>] [<CommonParameters>]
 ```
 
 ## ALIASES
