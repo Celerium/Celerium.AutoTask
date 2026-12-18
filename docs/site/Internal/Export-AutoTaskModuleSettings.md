@@ -22,6 +22,7 @@ Exports the AutoTask BaseURI, API, & JSON configuration information to file
 
 ```
 Export-AutoTaskModuleSettings [[-AutoTaskConfigPath] <string>] [[-AutoTaskConfigFile] <string>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

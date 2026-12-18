@@ -22,6 +22,7 @@ Removes the stored AutoTask configuration folder
 
 ```
 Remove-AutoTaskModuleSettings [[-AutoTaskConfigPath] <string>] [-AndVariables] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES
