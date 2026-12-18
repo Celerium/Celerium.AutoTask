@@ -22,7 +22,7 @@ Resolves an AutoTask resource & operation to a request uri
 
 ```
 Resolve-AutoTaskResource [-Resource] <string> [-Operation] <string> [[-CommandName] <string>]
- [[-PathValue] <Object[]>]
+ [[-PathValue] <Object[]>] [<CommonParameters>]
 ```
 
 ## ALIASES

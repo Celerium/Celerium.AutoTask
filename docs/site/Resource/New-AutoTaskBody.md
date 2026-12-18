@@ -22,6 +22,7 @@ Creates a new resource body object
 
 ```
 New-AutoTaskBody [-Resource] <string> [-Empty] [-ParentId <long>] [-WhatIf] [-Confirm]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

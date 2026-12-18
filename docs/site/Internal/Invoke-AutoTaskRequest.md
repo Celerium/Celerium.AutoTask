@@ -22,7 +22,7 @@ Makes an API request to the AutoTask API
 
 ```
 Invoke-AutoTaskRequest [[-Method] <string>] [-ResourceURI] <string> [[-UriFilter] <hashtable>]
- [[-Data] <Object>] [-AllResults] [-Raw] [-WriteRequest]
+ [[-Data] <Object>] [-AllResults] [-Raw] [-WriteRequest] [<CommonParameters>]
 ```
 
 ## ALIASES

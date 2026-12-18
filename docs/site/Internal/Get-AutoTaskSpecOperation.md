@@ -21,13 +21,13 @@ Gets every operation from an AutoTask OpenAPI (swagger) spec
 ### File (Default)
 
 ```
-Get-AutoTaskSpecOperation -JsonSpec <string>
+Get-AutoTaskSpecOperation -JsonSpec <string> [<CommonParameters>]
 ```
 
 ### Object
 
 ```
-Get-AutoTaskSpecOperation -Spec <psobject>
+Get-AutoTaskSpecOperation -Spec <psobject> [<CommonParameters>]
 ```
 
 ## ALIASES

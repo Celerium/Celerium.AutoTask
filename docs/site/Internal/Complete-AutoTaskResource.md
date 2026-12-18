@@ -23,6 +23,7 @@ Tab-completes AutoTask resource & operation names
 ```
 Complete-AutoTaskResource [[-CommandName] <string>] [[-ParameterName] <string>]
  [[-WordToComplete] <string>] [[-CommandAst] <Object>] [[-FakeBoundParameters] <IDictionary>]
+ [<CommonParameters>]
 ```
 
 ## ALIASES

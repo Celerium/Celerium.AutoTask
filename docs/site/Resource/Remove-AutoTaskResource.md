@@ -22,7 +22,7 @@ Deletes a resource
 
 ```
 Remove-AutoTaskResource [-Resource] <string> -ID <long> [-ChildID <long>] [-Operation <string>]
- [-WhatIf] [-Confirm]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## ALIASES
