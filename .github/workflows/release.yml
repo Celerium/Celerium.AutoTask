@@ -20,6 +20,8 @@ jobs:
     name: Build, test, & publish
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    outputs:
+      tag: ${{ steps.release-tag.outputs.tag }}
     permissions:
       contents: write
     defaults:
@@ -77,10 +79,12 @@ jobs:
 
       - name: Create the GitHub release
         if: ${{ !inputs.dry_run }}
+        id: release-tag
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $Tag = "v$env:MODULE_VERSION"
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "tag=$Tag"
           gh release view $Tag *> $null
           if ($LASTEXITCODE -eq 0) { Write-Output "The release [ $Tag ] already exists"; exit 0 }
           gh release create $Tag "./Celerium.AutoTask-$env:MODULE_VERSION.zip" --target (git rev-parse HEAD) --title $Tag --generate-notes
@@ -88,9 +92,9 @@ jobs:
   changelog:
     name: Update the changelog
     needs: release
-    if: ${{ !inputs.dry_run && github.ref_type == 'tag' }}
+    if: ${{ !inputs.dry_run && needs.release.outputs.tag != '' }}
     uses: ./.github/workflows/changelog.yml
     with:
-      tag: ${{ github.ref_name }}
+      tag: ${{ needs.release.outputs.tag }}
     permissions:
       contents: write
