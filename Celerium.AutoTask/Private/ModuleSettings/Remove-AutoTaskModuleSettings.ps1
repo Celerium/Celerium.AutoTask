@@ -60,14 +60,20 @@ function Remove-AutoTaskModuleSettings {
 
         if (Test-Path -Path $AutoTaskConfigPath) {
 
-            Remove-Item -Path $AutoTaskConfigPath -Recurse -Force -WhatIf:$WhatIfPreference
+            if ($PSCmdlet.ShouldProcess($AutoTaskConfigPath, 'Remove the Celerium.AutoTask configuration folder')) {
 
-            if ($AndVariables) {
-                Remove-AutoTaskAPIKey
-                Remove-AutoTaskBaseURI
-            }
+                try {
+                    Remove-Item -Path $AutoTaskConfigPath -Recurse -Force -ErrorAction Stop
+                }
+                catch {
+                    Write-Error "The Celerium.AutoTask configuration folder could not be removed from [ $AutoTaskConfigPath ]: $($_.Exception.Message)"
+                    return
+                }
 
-            if ($WhatIfPreference -eq $false) {
+                if ($AndVariables) {
+                    Remove-AutoTaskAPIKey
+                    Remove-AutoTaskBaseURI
+                }
 
                 if (-not (Test-Path -Path $AutoTaskConfigPath)) {
                     Write-Output "The Celerium.AutoTask configuration folder has been removed successfully from [ $AutoTaskConfigPath ]"

@@ -228,20 +228,23 @@ Describe "Testing the [ $BuildTarget ] version of [ $ModuleName ] with [ $Pester
 
     Context "[ $ModuleName.psd1 ] module import test" {
 
-        It "Module contains only PowerShell files & the OpenAPI spec" {
-            # AutoTask is the exception that stores the spec in the module folder, it is copied into the built module
-            $Allowed = @('.ps1', '.psm1', '.psd1', '.json')
+        It "Module contains only PowerShell files (& the OpenAPI spec in the source module folder)" {
+            # AutoTask is the exception that stores the spec in the module folder, it is not copied into the built module
+            $Allowed = switch ($BuildTarget) {
+                'built'     { @('.ps1', '.psm1', '.psd1') }
+                'notBuilt'  { @('.ps1', '.psm1', '.psd1', '.json') }
+            }
             ($ModuleFiles | Group-Object Extension).Name | ForEach-Object { $_ | Should -BeIn $Allowed }
         }
 
-        It "Module contains the OpenAPI spec" {
+        It "Source module folder contains the OpenAPI spec" -Skip:($BuildTarget -ne 'notBuilt') {
             $SpecFiles = @($ModuleFiles | Where-Object { $_.Extension -eq '.json' })
             $SpecFiles.Count | Should -BeGreaterOrEqual 1
             $SpecFiles | ForEach-Object { $_.Name | Should -BeLike 'AutoTaskAPI-*.json' }
-            if ($BuildTarget -eq 'built') {
-                $SpecFiles.Count | Should -Be 1
-                (Get-FileHash -Path $SpecFiles[0].FullName).Hash | Should -Be (Get-FileHash -Path (Get-TestSpecPath)).Hash
-            }
+        }
+
+        It "Built module is self-contained (one psd1 & one psm1)" -Skip:($BuildTarget -ne 'built') {
+            @($ModuleFiles).Count | Should -Be 2
         }
 
         It "Module files exist" {
