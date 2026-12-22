@@ -1,10 +1,6 @@
 # Pester test results
 build/*_Results.xml
-build/**/*_Results.xml
 TestResults.xml
-
-# Local module builds
-build/Celerium.AutoTask/
 
 # Local secrets & configuration
 .env
@@ -12,3 +8,9 @@ build/Celerium.AutoTask/
 
 # Files moved aside by the build scripts (git history keeps the originals)
 build/Archive/
+
+# Pester test results in sub folders
+build/**/*_Results.xml
+
+# Local module builds
+build/Celerium.AutoTask/
