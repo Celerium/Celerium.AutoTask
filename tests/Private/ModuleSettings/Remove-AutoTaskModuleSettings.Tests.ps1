@@ -103,6 +103,32 @@ Describe "Testing [ $CommandName ] function with [ $PesterTestName ]" -Tag @('mo
             Test-Path -Path $ExportPath | Should -BeTrue
         }
 
+        It "Does not remove the folder or call the variable removal functions with -WhatIf & -AndVariables" {
+            $WhatIfPath = Join-Path -Path $TestDrive -ChildPath 'WhatIfSettings'
+            New-Item -Path $WhatIfPath -ItemType Directory -Force > $null
+            Mock Remove-AutoTaskAPIKey -ModuleName $ModuleName { }
+            Mock Remove-AutoTaskBaseURI -ModuleName $ModuleName { }
+
+            Remove-AutoTaskModuleSettings -AutoTaskConfigPath $WhatIfPath -AndVariables -WhatIf *> $null
+
+            $WhatIfPath | Should -Exist
+            Should -Invoke Remove-AutoTaskAPIKey -ModuleName $ModuleName -Times 0 -Exactly
+            Should -Invoke Remove-AutoTaskBaseURI -ModuleName $ModuleName -Times 0 -Exactly
+        }
+
+        It "Removes the folder & calls the variable removal functions with -AndVariables" {
+            $RemovePath = Join-Path -Path $TestDrive -ChildPath 'RemoveSettings'
+            New-Item -Path $RemovePath -ItemType Directory -Force > $null
+            Mock Remove-AutoTaskAPIKey -ModuleName $ModuleName { }
+            Mock Remove-AutoTaskBaseURI -ModuleName $ModuleName { }
+
+            Remove-AutoTaskModuleSettings -AutoTaskConfigPath $RemovePath -AndVariables | Out-Null
+
+            $RemovePath | Should -Not -Exist
+            Should -Invoke Remove-AutoTaskAPIKey -ModuleName $ModuleName -Times 1 -Exactly
+            Should -Invoke Remove-AutoTaskBaseURI -ModuleName $ModuleName -Times 1 -Exactly
+        }
+
         It "Saved configuration should be removed" {
             Set-TestSettings
             Export-AutoTaskModuleSettings -AutoTaskConfigPath $ExportPath -WarningAction SilentlyContinue

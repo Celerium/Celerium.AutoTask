@@ -20,7 +20,7 @@
     module for deployment
 
     The built module (build\<ModuleName>\<Version>) contains the module manifest, a single
-    .psm1 file with every private & public function, & the newest OpenAPI spec from the module folder
+    .psm1 file with every private & public function. The API spec is not part of the built module, the module does not read it at runtime
 
     The AutoTask spec is the known exception of the Celerium projects that is stored in the module
     folder (Celerium.AutoTask\AutoTaskAPI-<version>.json) instead of the docs folder
@@ -113,15 +113,8 @@ try {
     Update-Metadata -Path $ModulePathBuilt -PropertyName NestedModules -Value  @()
     (Get-Content -Path $ModulePathBuilt -Raw) -replace 'NestedModules = @\(\)', '# NestedModules = @()' | Set-Content -Path $ModulePathBuilt
 
-    # The OpenAPI spec (newest AutoTaskAPI-<version>.json in the module folder) is part of the built module
-    $SpecFile = Get-ChildItem -Path $ModulePath -Filter 'AutoTaskAPI-*.json' -File -ErrorAction SilentlyContinue |
-                    Sort-Object -Property @{ Expression = { $Text = $_.BaseName -replace '^AutoTaskAPI-v?', ''; if ($Text -match '^\d+$') { $Text += '.0' }; $Parsed = $null; if ([System.Version]::TryParse($Text, [ref]$Parsed)) { $Parsed } else { [System.Version]'0.0' } } }, Name -Descending |
-                        Select-Object -First 1
-
-    if (-not $SpecFile) { throw "No AutoTaskAPI-<version>.json spec was found in [ $ModulePath ], the built module must include the spec" }
-
-    Copy-Item -Path $SpecFile.FullName -Destination (Split-Path -Path $ModulePathBuilt -Parent) -Force
-    Write-Verbose "Copied the OpenAPI spec [ $($SpecFile.Name) ] to the built module"
+    # The API spec is not copied into the built module, the module does not read it at runtime
+    # The spec stays in the module folder of the repository (Celerium.AutoTask\AutoTaskAPI-<version>.json) where the build & spec scripts use it
 
 }
 catch {

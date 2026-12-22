@@ -172,14 +172,14 @@ $StepNumber++
         $ExampleContactGroupName = "$ExampleName-$ExampleNumber"
 
         $ExistingContactGroup = $CurrentContactGroups | Where-Object {$_.name -eq $ExampleContactGroupName}
-        $isActive = $true,$false | Get-Random
+        $IsActive = $true,$false | Get-Random
 
         if (-not $ExistingContactGroup) {
 
-            Write-Verbose "Creating example Contact Group [ $ExampleContactGroupName ] that isActive [ $isActive ]"
+            Write-Verbose "Creating example Contact Group [ $ExampleContactGroupName ] that isActive [ $IsActive ]"
             $NewContactObject            = $NewContactGroupTemplate
 
-            $NewContactObject.isActive   = $isActive
+            $NewContactObject.isActive   = $IsActive
             $NewContactObject.name       = $ExampleContactGroupName
 
             New-AutoTaskResource -Resource ContactGroups -Data $NewContactObject
@@ -187,9 +187,9 @@ $StepNumber++
         }
         else {
 
-            Write-Verbose "Updating example Contact Group [ $ExampleContactGroupName ] that isActive [ $isActive ]"
+            Write-Verbose "Updating example Contact Group [ $ExampleContactGroupName ] that isActive [ $IsActive ]"
 
-            $ExistingContactGroup.isActive  = $isActive
+            $ExistingContactGroup.isActive  = $IsActive
             $ExistingContactGroup.name      = "$ExampleContactGroupName-Updated-$(Get-Date -Format 'yyyy-MM-dd-HHmmss')"
 
             Set-AutoTaskResource -Resource ContactGroups -ID $ExistingContactGroup.id -Data $ExistingContactGroup

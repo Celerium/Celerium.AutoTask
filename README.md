@@ -208,12 +208,13 @@ The module is built from the files in this repository with the scripts in the [b
 |New-AutoTaskResourceMap.ps1   |Creates the resource map (`Private/ApiCalls/Get-AutoTaskResourceMap.ps1`) from the spec in the module folder |
 |Get-AutoTaskSpec.ps1          |Downloads the online spec & saves it as `Celerium.AutoTask/AutoTaskAPI-<yyyy.M>.json`                    |
 |Compare-AutoTaskSpec.ps1      |Compares the newest local spec with the online spec & optionally updates it                              |
+|New-Command.ps1               |Scaffolds a new public or private function with its help & manifest entries                              |
 |Invoke-ModuleBuild.ps1        |Builds the module & copies the spec into `build/Celerium.AutoTask/<version>`                             |
 |Invoke-PesterTests.ps1        |Runs the Pester tests against the source or built module                                                 |
 |Invoke-HelpContent.ps1        |Regenerates the GitHub pages documentation in `docs` with Microsoft.PowerShell.PlatyPS                   |
 |Publish-CeleriumModule.ps1    |Publishes the built module to the PowerShell Gallery                                                     |
 
-The AutoTask OpenAPI spec is the known exception of the Celerium projects that is stored in the module folder (`Celerium.AutoTask/AutoTaskAPI-2023.6.json`) instead of the `docs` folder. It is part of the built module.
+The AutoTask OpenAPI spec is the known exception of the Celerium projects that is stored in the module folder (`Celerium.AutoTask/AutoTaskAPI-2023.6.json`) instead of the `docs` folder. It is not part of the built module, the module does not read it at runtime.
 
 ```posh
 ./build/Install-Prerequisites.ps1
